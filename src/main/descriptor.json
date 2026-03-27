@@ -10,10 +10,112 @@
     "owner" : {
       "id" : "a.boni@crif.com",
       "name" : "Annamaria Boni"
-    }
+    },
+    "contactPoints" : [ ]
   },
   "interfaceComponents" : {
-    "inputPorts" : [ ],
-    "outputPorts" : [ ]
+    "inputPorts" : [ {
+      "fullyQualifiedName" : "urn:dpds:crifPlayground:dataproducts:annamariaboniMovement:1:inputports:annamariaboniErp",
+      "name" : "annamariaboniErp",
+      "version" : "1.0.0",
+      "displayName" : "annamariaboni-erp",
+      "description" : "",
+      "promises" : {
+        "servicesType" : ""
+      },
+      "dependsOn" : ""
+    } ],
+    "outputPorts" : [ {
+      "fullyQualifiedName" : "urn:dpds:crifPlayground:dataproducts:annamariaboniMovement:1:outputports:dwh",
+      "name" : "dwh",
+      "version" : "1.0.0",
+      "displayName" : "dwh",
+      "description" : "",
+      "promises" : {
+        "platform" : "PostgreSQL:annamariaboni-dwh",
+        "api" : {
+          "fullyQualifiedName" : "",
+          "name" : "annamariaboniMovementdwhApi",
+          "version" : "1.0.0",
+          "specification" : "datastoreapi",
+          "specificationVersion" : "1.0.0",
+          "definition" : {
+            "schema" : {
+              "databaseSchemaName" : "",
+              "tables" : [ {
+                "version" : "1.0.0",
+                "specification" : "json-schema",
+                "specificationVersion" : "1",
+                "definition" : {
+                  "name" : "ft_movement",
+                  "displayName" : "ft_movement",
+                  "description" : "",
+                  "physicalType" : "BASE_TABLE",
+                  "properties" : {
+                    "movement_id" : {
+                      "name" : "movement_id",
+                      "displayName" : "movement_id",
+                      "physicalType" : "bigint",
+                      "description" : "",
+                      "ordinalPosition" : 1
+                    },
+                    "movement_qty" : {
+                      "name" : "movement_qty",
+                      "displayName" : "movement_qty",
+                      "physicalType" : "decimal",
+                      "description" : "",
+                      "ordinalPosition" : 2
+                    },
+                    "site_code" : {
+                      "name" : "site_code",
+                      "displayName" : "site_code",
+                      "physicalType" : "integer",
+                      "description" : "",
+                      "ordinalPosition" : 3
+                    },
+                    "sku_id" : {
+                      "name" : "sku_id",
+                      "displayName" : "sku_id",
+                      "physicalType" : "integer",
+                      "description" : "",
+                      "ordinalPosition" : 4
+                    }
+                  },
+                  "s-context" : {
+                    "s-base" : "https://demo.blindata.io/logical/namespaces/name/annamariaboniRetail#",
+                    "s-type" : "[Good Movement]",
+                    "movement_id" : "[Good Movement].movementUniqueIdentifier",
+                    "movement_qty" : "[Good Movement].movementQuantity",
+                    "site_code" : "[Good Movement].refersTo[Site].siteCode",
+                    "sku_id" : "[Good Movement].moves[ProductSku].productSkuIdentifier"
+                  }
+                }
+              } ]
+            }
+          }
+        }
+      }
+    } ]
+  },
+  "internalComponents" : {
+    "lifecycleInfo" : {
+      "prod" : [ {
+        "name" : "release",
+        "order" : 1,
+        "service" : {
+          "$href" : "dummy-executor"
+        },
+        "template" : {
+          "name" : "release",
+          "specification" : "",
+          "specificationVersion" : "",
+          "definition" : { },
+          "description" : ""
+        },
+        "configurations" : {
+          "params" : { }
+        }
+      } ]
+    }
   }
 }
