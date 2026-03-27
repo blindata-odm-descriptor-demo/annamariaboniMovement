@@ -1,0 +1,19 @@
+{
+  "dataProductDescriptor" : "1.0.0",
+  "info" : {
+    "fullyQualifiedName" : "urn:dpds:crifPlayground:dataproducts:annamariaboniMovement:1",
+    "domain" : "annamariaboniRetail",
+    "name" : "annamariaboniMovement",
+    "displayName" : "annamariaboni Movement",
+    "description" : "Data Product that manages data generated from good movements",
+    "version" : "1.0.0",
+    "owner" : {
+      "id" : "a.boni@crif.com",
+      "name" : "Annamaria Boni"
+    }
+  },
+  "interfaceComponents" : {
+    "inputPorts" : [ ],
+    "outputPorts" : [ ]
+  }
+}
